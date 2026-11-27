@@ -37,18 +37,29 @@ The repository currently includes:
 • **TINERTIA.sol** — core ecosystem token  
 • **USDTa.sol** — experimental digital asset  
 • **USDCa.sol** — experimental digital asset  
-• **ART20.sol** — ART20 infrastructure token standard  
+• **ART20.sol** — ART20 infrastructure token standard (`interfaces/IART20.sol`, `libraries/Math.sol`)  
+• **ValidatorStaking.sol** — validator staking
 
 ---
 
 ## Repository Structure
 
-contracts/
+```
+contracts/        ART20.sol, TINERTIA.sol, USDTa.sol, USDCa.sol
+ValidatorStaking.sol
+interfaces/       IART20.sol
+libraries/        Math.sol
+docs/             ART20.md
+```
 
-ART20.sol  
-TINERTIA.sol  
-USDTa.sol  
-USDCa.sol  
+---
+
+## Documentation
+
+- [CHANGELOG.md](./CHANGELOG.md) — release notes
+- [VALIDATOR_ARCHITECTURE.md](./VALIDATOR_ARCHITECTURE.md) — validator staking architecture
+- [docs/ART20.md](./docs/ART20.md) — ART20 standard documentation
+- [CONTRIBUTING.md](./CONTRIBUTING.md) · [SECURITY.md](./SECURITY.md)
 
 ---
 
@@ -65,5 +76,4 @@ Arta Blockchain infrastructure includes:
 
 ## License
 
-MIT License 
-Updated documentation – Arta Blockchain development.
+MIT License
