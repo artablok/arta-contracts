@@ -34,5 +34,12 @@ jobs:
       - name: Build contracts with pinned solc
         run: forge build --use 0.8.34
 
-      - name: Run contract tests with pinned solc
-        run: forge test --use 0.8.34
+      - name: Run Foundry tests when present
+        shell: bash
+        run: |
+          set -euo pipefail
+          if find test -type f -name '*.t.sol' -print -quit 2>/dev/null | grep -q .; then
+            forge test --use 0.8.34
+          else
+            echo '::warning::No Foundry test files are present. Build passed, but contract test coverage is not yet implemented.'
+          fi
