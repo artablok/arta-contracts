@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.20;
+pragma solidity 0.8.34;
 
 contract ValidatorStaking {
     mapping(address => uint256) public stakes;
@@ -29,9 +29,11 @@ contract ValidatorStaking {
         // Checks-effects-interactions: update accounting before calling receiver.
         stakes[msg.sender] = available - amount;
 
+        // Emit before the external call to avoid post-call state/event interactions.
+        // If the transfer fails, the revert rolls this event back as well.
+        emit Withdrawn(msg.sender, amount);
+
         (bool success, ) = payable(msg.sender).call{value: amount}("");
         require(success, "Transfer failed");
-
-        emit Withdrawn(msg.sender, amount);
     }
 }
