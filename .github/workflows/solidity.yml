@@ -28,6 +28,9 @@ jobs:
         with:
           version: v1.3.1
 
+      - name: Install pinned forge-std test library
+        run: forge install foundry-rs/forge-std@77041d2ce690e692d6e03cc812b57d1ddaa4d505 --no-git
+
       - name: Install pinned OpenZeppelin contracts
         run: forge install OpenZeppelin/openzeppelin-contracts@c64a1edb67b6e3f4a15cca8909c9482ad33a02b0 --no-git
 
