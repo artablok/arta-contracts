@@ -91,7 +91,7 @@ contract ValidatorStakingUnitTest is Test {
         assertEq(attacker.received(), 1 ether);
     }
 
-    function testFailedReceiverRestoresStakeAndContractBalance() public {
+    function testRevertingReceiverRestoresStakeAndContractBalance() public {
         RejectingStaker receiver = new RejectingStaker(staking);
         receiver.deposit{value: 1 ether}();
 
