@@ -90,6 +90,17 @@ contract ValidatorStakingUnitTest is Test {
         assertFalse(attacker.reentrySucceeded());
         assertEq(attacker.received(), 1 ether);
     }
+
+    function testFailedReceiverRestoresStakeAndContractBalance() public {
+        RejectingStaker receiver = new RejectingStaker(staking);
+        receiver.deposit{value: 1 ether}();
+
+        vm.expectRevert(bytes("Transfer failed"));
+        receiver.withdraw(1 ether);
+
+        assertEq(staking.stakes(address(receiver)), 1 ether);
+        assertEq(address(staking).balance, 1 ether);
+    }
 }
 
 contract GasHungryStaker {
@@ -136,4 +147,15 @@ contract ReentrantStaker {
             abi.encodeCall(ValidatorStaking.withdraw, (1))
         );
     }
+}
+
+contract RejectingStaker {
+    ValidatorStaking private immutable staking;
+
+    constructor(ValidatorStaking staking_) { staking = staking_; }
+
+    function deposit() external payable { staking.stake{value: msg.value}(); }
+    function withdraw(uint256 amount) external { staking.withdraw(amount); }
+
+    receive() external payable { revert("Reject ETH"); }
 }
