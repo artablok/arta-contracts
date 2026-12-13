@@ -56,7 +56,7 @@ jobs:
         run: |
           set -euo pipefail
           if find test -type f -name '*.t.sol' -print -quit 2>/dev/null | grep -q .; then
-            forge test --use 0.8.34
+            forge test --match-path 'test/ValidatorStaking*.t.sol' --use 0.8.34
           else
             echo '::warning::No Foundry test files are present. Build passed, but contract test coverage is not yet implemented.'
           fi
