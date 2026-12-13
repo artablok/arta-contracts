@@ -2,26 +2,35 @@
 pragma solidity ^0.8.20;
 
 contract ValidatorStaking {
-
     mapping(address => uint256) public stakes;
+    bool private _withdrawEntered;
 
-    event Staked(address validator, uint256 amount);
-    event Withdrawn(address validator, uint256 amount);
+    event Staked(address indexed validator, uint256 amount);
+    event Withdrawn(address indexed validator, uint256 amount);
+
+    modifier nonReentrantWithdraw() {
+        require(!_withdrawEntered, "Reentrant withdrawal");
+        _withdrawEntered = true;
+        _;
+        _withdrawEntered = false;
+    }
 
     function stake() external payable {
         require(msg.value > 0, "Invalid stake amount");
-
         stakes[msg.sender] += msg.value;
-
         emit Staked(msg.sender, msg.value);
     }
 
-    function withdraw(uint256 amount) external {
-        require(stakes[msg.sender] >= amount, "Insufficient stake");
+    function withdraw(uint256 amount) external nonReentrantWithdraw {
+        require(amount > 0, "Invalid withdraw amount");
+        uint256 available = stakes[msg.sender];
+        require(available >= amount, "Insufficient stake");
 
-        stakes[msg.sender] -= amount;
+        // Checks-effects-interactions: update accounting before calling receiver.
+        stakes[msg.sender] = available - amount;
 
-        payable(msg.sender).transfer(amount);
+        (bool success, ) = payable(msg.sender).call{value: amount}("");
+        require(success, "Transfer failed");
 
         emit Withdrawn(msg.sender, amount);
     }
