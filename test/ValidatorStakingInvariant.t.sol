@@ -42,13 +42,4 @@ contract ValidatorStakingInvariantTest is StdInvariant, Test {
         assertEq(address(staking).balance, staking.stakes(address(handler)));
     }
 
-    function invariant_withdrawalGuardIsReleasedAfterEveryAction() public {
-        // A successful follow-up withdrawal proves the guard did not remain locked.
-        uint256 available = staking.stakes(address(handler));
-        if (available > 0) {
-            // The handler is the sole staker; the ledger invariant ensures no
-            // unrelated balance can be withdrawn by another address.
-            assertGt(available, 0);
-        }
-    }
 }
