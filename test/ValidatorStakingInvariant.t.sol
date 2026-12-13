@@ -6,7 +6,7 @@ import {Test} from "forge-std/Test.sol";
 import {ValidatorStaking} from "../ValidatorStaking.sol";
 
 contract StakingHandler is Test {
-    ValidatorStaking public immutable staking;
+    ValidatorStaking private immutable staking;
 
     constructor(ValidatorStaking staking_) {
         staking = staking_;
